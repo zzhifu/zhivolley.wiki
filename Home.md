@@ -1,13 +1,23 @@
 >谷歌2013Google I/O 年发布的HTTP库。（HTTP library announced by google in I/O 2013）
 
-如何设计一个网络请求框架?  
-![App network basic design 1](https://github.com/zzhifu/volley/blob/master/app-network-1.jpg)  
-1. 应用程序（App）发起发送一个请求（request）。  
-2. 发送请求（request）到Network。  
-3. 网络（Network）处理请求，并获取反馈（response）  
-4. 发送请求（response）到应用程序（App）。  
-
- 
+#如何设计一个网络请求框架?  
+##一个简单的网络请求处理过程
+![App network basic design](https://github.com/zzhifu/volley/blob/master/app-network-1.jpg)  
+    1. 应用程序（App）发起发送一个请求（request）。  
+    2. 发送请求（request）到网络Network。  
+    3. 网络（Network）处理请求，并获取反馈（response）  
+    4. 发送请求（response）到应用程序（App）。  
+该框架对于一个简单的网络请求是满足的，但如果请求的数据是固定的，又会频繁的去请求，因此，必要的缓存机制（Cache）是需要的。
+##加入本地缓存机制
+![App network basic design](https://github.com/zzhifu/volley/blob/master/app-network-2.jpg)  
+    1. 应用程序（App）发起发送一个请求（request）。  
+    2. 发送请求（request）。
+      2.1 如果需要缓存，那么对请求作缓存处理。
+        2.1.1 如果本地已有缓存，并且没有过期，那么返回缓存结果（cached response）给App。
+        2.1.2 如果本地没有缓存，或者存已经过期的缓存，那么发送请求（request）到网络（Network）。
+    3. 网络（Network）处理请求，并获取反馈（response）  
+      3.1 如果request需要缓存，那么将反馈结果（response）写入本地缓存。
+    4. 发送请求（response）到应用程序（App）。  
 
 Android提供了两种Http客户端（Http Clients）：**HttpURLConnection** 和 **Apache Http Client**，都支持HTTPS、流上传和下载（streaming uploads and downloads)、可配置超时时间（configurable timeout）、IPv6和连接池（connection pooling）。  
 有两个扩展的[Apache HTTP Client](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)：DefaultHttpClient 和其同胞兄弟 AndroidHttpClient，但均已经被Android废弃，并且在Android6.0中移除。[HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html)是一个通用的、轻量级的HTTP客户端（HTTP client），并且适用于大多数应用程序。
