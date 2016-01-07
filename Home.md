@@ -51,3 +51,7 @@ For example, in the below snippet, a HTTP request is made in the AysncTask's doB
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
 2. [Github-Volley-demo](https://github.com/smanikandan14/Volley-demo)
 3. [Apache HTTP Client Removal](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)
+
+**
+  1. a
+  2. b 
