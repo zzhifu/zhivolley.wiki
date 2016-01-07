@@ -45,6 +45,11 @@
 Android提供了两种HTTP客户端（Http Clients）：**HttpURLConnection** 和 **Apache Http Client**，都支持HTTPS、流上传和下载（streaming uploads and downloads)、可配置超时时间（configurable timeout）、IPv6和连接池（connection pooling）。  
 有两个扩展的[Apache HTTP Client](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)：DefaultHttpClient 和其同胞兄弟 AndroidHttpClient，但均已经被Android废弃，并且在Android6.0中移除。[HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html)是一个通用的、轻量级的HTTP客户端（HTTP client），并且适用于大多数应用程序。如果对于低版本API LEVEL 9的不予考虑），那么选择HttpURLConnection是合适的。
 
+#Volley分析
+volley的处理过程，和我们上面的分析过程大致相同，也具有请求队列（Request Queue）
+##请求队列（RequestQueue）
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request-queue.jpg)  
+
 #参考引用［References］
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
 2. [Github-Volley-demo](https://github.com/smanikandan14/Volley-demo)
