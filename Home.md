@@ -50,6 +50,20 @@ volley的处理过程，和我们上面的分析过程大致相同，也具有�
 ##请求队列（RequestQueue）
 ![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request-queue.jpg)  
 
+##网络（Network)
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-network.jpg)  
+
+##缓存（Cache）
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-cache.jpg)  
+
+##请求（Request）
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request.jpg)  
+
+##错误处理（Error)
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-error.jpg)  
+
+##图片处理（ImageLoader）
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-imageloader.jpg)  
 #参考引用［References］
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
 2. [Github-Volley-demo](https://github.com/smanikandan14/Volley-demo)
