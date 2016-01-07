@@ -1,6 +1,7 @@
 >谷歌2013Google I/O 年发布的HTTP库。（HTTP library announced by google in I/O 2013）
 
-#如何设计一个网络请求框架?  
+首先我们来通过分析如何设计一个常用的网络请求框架，来大致了解一个网络请求的大致过程；然后分析Volley框架的的是具体实现。  
+
 ##一个简单的网络请求处理过程
 ![App network basic design](https://github.com/zzhifu/volley/blob/master/app-network-1.jpg)  
 处理过程为：
@@ -39,8 +40,10 @@
       4.2 如果request需要缓存，那么将反馈结果（response）写入本地缓存。  
       4.3 将网络反馈结果反馈给应用程序。    
 
-Android提供了两种Http客户端（Http Clients）：**HttpURLConnection** 和 **Apache Http Client**，都支持HTTPS、流上传和下载（streaming uploads and downloads)、可配置超时时间（configurable timeout）、IPv6和连接池（connection pooling）。  
-有两个扩展的[Apache HTTP Client](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)：DefaultHttpClient 和其同胞兄弟 AndroidHttpClient，但均已经被Android废弃，并且在Android6.0中移除。[HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html)是一个通用的、轻量级的HTTP客户端（HTTP client），并且适用于大多数应用程序。
+加入线程池（ThreadPool）和请求队列（RequestQueue）的网络框架，已经满足了我们的需求，接下来要考虑网络（Network）的实现。
+## 网络(Network)的选取
+Android提供了两种HTTP客户端（Http Clients）：**HttpURLConnection** 和 **Apache Http Client**，都支持HTTPS、流上传和下载（streaming uploads and downloads)、可配置超时时间（configurable timeout）、IPv6和连接池（connection pooling）。  
+有两个扩展的[Apache HTTP Client](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)：DefaultHttpClient 和其同胞兄弟 AndroidHttpClient，但均已经被Android废弃，并且在Android6.0中移除。[HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html)是一个通用的、轻量级的HTTP客户端（HTTP client），并且适用于大多数应用程序。如果对于低版本API LEVEL 9的不予考虑），那么选择HttpURLConnection是合适的。
 
 #参考引用［References］
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
