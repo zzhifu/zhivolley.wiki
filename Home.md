@@ -36,22 +36,8 @@
 
 Android提供了两种Http客户端（Http Clients）：**HttpURLConnection** 和 **Apache Http Client**，都支持HTTPS、流上传和下载（streaming uploads and downloads)、可配置超时时间（configurable timeout）、IPv6和连接池（connection pooling）。  
 有两个扩展的[Apache HTTP Client](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)：DefaultHttpClient 和其同胞兄弟 AndroidHttpClient，但均已经被Android废弃，并且在Android6.0中移除。[HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html)是一个通用的、轻量级的HTTP客户端（HTTP client），并且适用于大多数应用程序。
-***
-Most network-connected Android apps will use HTTP to send and receive data. Android includes two HTTP clients: HttpURLConnection and Apache HTTP Client. Both support HTTPS, streaming uploads and downloads, configurable timeouts, IPv6 and connection pooling.
-
-
-
-Android has provided two HTTP Clients AndroidHttpClient (Extended from apache HTTPClient) and HttpUrlConnection to make a HTTP Request. Both has its own pros and cons. When an application is developed, we write HTTP connection classes which handles all the HTTP requests, creating THREADS to run in background, managing THREAD pool, response parsing, response caching, handling error codes, SSL connections, running requests in parallel and others stuffs around that. Every developer has his own way of implementing these functionalities.Some might use AsyncTask for running network operations in background, or some might use passing handlers created from UI thread to HTTP connection classes which then executes network operation in worker thread and uses the handler to pass back the parsed HTTP response back to the main thread.
-
-But we end up writing same boilerplate codes repeatedly and we try to reinvent the wheel in our application development.
-
-For example, in the below snippet, a HTTP request is made in the AysncTask's doBackground method. When the response is obtained, data is copied from HttpUrlConnection's InputStream to OutputStream and then it tries to convert the string obtained from outputStream to JSONObject which is our final response. On the course, all the necessary try, catch block is handled. All these boilerplate codes are repeated throughout our code.
 
 #参考引用［References］
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
 2. [Github-Volley-demo](https://github.com/smanikandan14/Volley-demo)
-3. [Apache HTTP Client Removal](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client)
-
-**
-  1. a
-  2. b 
+3. [Apache HTTP Client Removal](http://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-apache-http-client) 
