@@ -64,6 +64,10 @@ volley的处理过程，和我们上面的分析过程大致相同，也具有�
 
 ##图片处理（ImageLoader）
 ![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-imageloader.jpg)  
+
+##请求处理过程
+![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request-processing.jpg)  
+
 #参考引用［References］
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
 2. [Github-Volley-demo](https://github.com/smanikandan14/Volley-demo)
