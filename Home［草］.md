@@ -3,7 +3,8 @@
 首先，通过分析如何设计一个通用的网络框架（Network Framework），来了解一个网络请求的大致工作流程；然后分析Volley框架的的具体实现；最后对Volley框架进行一些适当的扩展。
 
 ##一个简单的网络请求处理过程
-![App network basic design](https://github.com/zzhifu/volley/blob/master/app-network-1.jpg)  
+
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/app-network-1.jpg)  
 处理过程为：  
    1.   应用程序（App）发起发送一个请求（request）。  
    2.   发送请求（request）到网络（Network）。  
@@ -12,7 +13,7 @@
 
 该框架对于一个简单的网络请求是满足的，但是对于数据是固定的，且频繁发生的请求，显示的效果是可以通过缓存（cache）机制来提升的。
 ##加入本地缓存机制
-![App network basic design](https://github.com/zzhifu/volley/blob/master/app-network-2.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/app-network-2.jpg)  
 处理过程为：
    1.   应用程序（App）发起发送一个请求（request）。  
    2.   发送请求（request）。  
@@ -25,7 +26,7 @@
 
 引入本地缓存之后，对于启用本地缓存机制的网络请求，其处理的速度可以大大的增加。对于应用程序，大多是一个主线程负责UI交互，多个辅助线程负责数据处理，而且多个网络请求并发处理（Concurrent Processing），因此需要引入**[线程池（Thread Pool）]**来并行执行多个请求；同时多个网络请求需要作排队处理，那么就需要引入**[请求队列（Reqeust Queue）]**：对于需要作缓存处理的请求，将其加入**[缓存请求队列（Cache Reqeust Queue or Cache Queue）]**，对于其它网络请求，将其加入[网络请求队列（Network Reqeust Queue or Network Queue）]**。
 ##加入线程池（Thread Pool）和请求队列（Request Queue）
-![App network basic design](https://github.com/zzhifu/volley/blob/master/app-network-3.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/app-network-3.jpg)  
 处理过程为：
    1.   [UI]应用程序（App）发起发送一个请求（request）。  
    2.   [UI]将请求（request）添加到请求队列（Request Queue）。  
@@ -48,25 +49,25 @@ Android提供了两种HTTP客户端（Http Clients）：**HttpURLConnection** �
 #Volley分析
 volley的处理过程，和我们上面的分析过程大致相同，也具有请求队列（Request Queue）
 ##请求队列（RequestQueue）
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request-queue.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-request-queue.jpg)  
 
 ##网络（Network)
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-network.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-network.jpg)  
 
 ##缓存（Cache）
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-cache.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-cache.jpg)  
 
 ##请求（Request）
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-request.jpg)  
 
 ##错误处理（Error)
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-error.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-error.jpg)  
 
 ##图片处理（ImageLoader）
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-imageloader.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-imageloader.jpg)  
 
 ##请求处理过程
-![App network basic design](https://github.com/zzhifu/volley/blob/master/volley-request-processing.jpg)  
+![App network basic design](https://github.com/zzhifu/zhivolley/blob/master/extras/volley-request-processing.jpg)  
 
 #参考引用［References］
 1. [Android’s HTTP Clients](http://android-developers.blogspot.com/2011/09/androids-http-clients.html)
